@@ -1,0 +1,1 @@
+{"mode":"fresh","rows":20000,"queries":300000,"seed":746281,"warmup":1000,"elapsed_ns":2322766368,"hits":297000,"checksum":"6aa9af570571e741","prepares":300000,"sqlite_version":"3.50.4"}

@@ -1,0 +1,74 @@
+29.1.3
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon    145MB
+Step 1/6 : FROM scratch
+ ---> 
+Step 2/6 : ADD runtime.tar /
+ ---> 7b79c6003f33
+Step 3/6 : ENV PATH=/usr/lib/llvm-18/bin:/usr/bin:/bin HOME=/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+ ---> Running in b96c91b927fa
+ ---> Removed intermediate container b96c91b927fa
+ ---> 745ff0fa44f3
+Step 4/6 : WORKDIR /opt/app
+ ---> Running in 752f44e8fe02
+ ---> Removed intermediate container 752f44e8fe02
+ ---> ff44302f4a75
+Step 5/6 : LABEL org.opencontainers.image.title="SQLite orders / BOLT 18" org.opencontainers.image.version="1.0"
+ ---> Running in 4e9f40aeefb4
+ ---> Removed intermediate container 4e9f40aeefb4
+ ---> 2d35d6523599
+Step 6/6 : ENTRYPOINT ["/usr/bin/python3", "/opt/app/scripts/run.py"]
+ ---> Running in 8bbe469fa96c
+ ---> Removed intermediate container 8bbe469fa96c
+ ---> c676c2cea65d
+Successfully built c676c2cea65d
+Successfully tagged sqlite-bolt:1.0
+29.1.3
+Loaded image: sqlite-bolt:1.0
+sha256:c676c2cea65d97af94fa4240d36db6dc59e7ef2e1c3da52ff21763f856170682 amd64 144552159
+Ubuntu LLVM version 18.1.3
+  Optimized build.
+BOLT revision <unknown>
+PASS orders (fresh): checksums, hits, preparation counts, warm-up independence
+PASS orders (reuse): checksums, hits, preparation counts, warm-up independence
+PASS orders.fresh.bolt (fresh): checksums, hits, preparation counts, warm-up independence
+PASS orders.reuse.bolt (reuse): checksums, hits, preparation counts, warm-up independence
+PASS 50 checks including invalid arguments across 4 program/mode combinations
+Collecting profile and optimizing fresh
+Collecting profile and optimizing reuse
+Prepared two independent BOLT binaries.
+CPU 0 | 200000 rows | 10000 warm-up | 20000 queries | 2 rounds
+Quick check only. Use the full run for performance comparisons.
+Round 1/2  ABDC  seed=20261214  hits=19800  checksum=d2830c9213470aa9  PASS
+Round 2/2  CDBA  seed=20261215  hits=19800  checksum=4a968e29d5ee19ff  PASS
+
+Group  Mode     Rounds    Median ms      Range ms       Median QPS   vs A
+  A    fresh       2        33.037      32.40-  33.67        605,613  1.000x
+  B    reuse       2         8.057       7.52-   8.60      2,493,366  4.100x
+  C    fresh       2        27.321      26.81-  27.83        732,295  1.209x
+  D    reuse       2         6.922       6.88-   6.96      2,889,503  4.773x
+BOLT fresh A->C: time change -17.30%, speedup 1.2092x
+BOLT reuse B->D: time change -14.09%, speedup 1.1640x
+Validated all 8 runs. Results saved to /results
+CPU 0 | 200000 rows | 10000 warm-up | 300000 queries | 8 rounds
+Round 1/8  ABDC  seed=20261214  hits=297000  checksum=bd4fd13ad137bd3a  PASS
+Round 2/8  CDBA  seed=20261215  hits=297000  checksum=13efdc7ee245737c  PASS
+Round 3/8  BCAD  seed=20261216  hits=297000  checksum=c8addbc0ccc135d7  PASS
+Round 4/8  DACB  seed=20261217  hits=297000  checksum=2c7793fd27c117cc  PASS
+Round 5/8  ABDC  seed=20261218  hits=297000  checksum=a8316d40d5f42b2f  PASS
+Round 6/8  CDBA  seed=20261219  hits=297000  checksum=bfff9b37ae4c1155  PASS
+Round 7/8  BCAD  seed=20261220  hits=297000  checksum=e46aa441bc57ff1d  PASS
+Round 8/8  DACB  seed=20261221  hits=297000  checksum=b2c2be35759417e3  PASS
+
+Group  Mode     Rounds    Median ms      Range ms       Median QPS   vs A
+  A    fresh       8       466.554     452.68- 489.67        643,034  1.000x
+  B    reuse       8       118.294     115.93- 122.07      2,536,077  3.944x
+  C    fresh       8       400.702     391.07- 405.60        748,693  1.164x
+  D    reuse       8       103.419      99.08- 105.30      2,900,820  4.511x
+BOLT fresh A->C: time change -14.11%, speedup 1.1643x
+BOLT reuse B->D: time change -12.57%, speedup 1.1438x
+Validated all 32 runs. Results saved to /results
+8dd74cdf93577242350e3a5c1f4b15eae9ff7d889c784ab0c01e59179a9aa0ca  sqlite-bolt-amd64.tar.gz

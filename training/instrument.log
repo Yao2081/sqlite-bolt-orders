@@ -1,0 +1,33 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: <unknown>
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: forcing -jump-tables=move for instrumentation
+BOLT-INFO: enabling -align-macro-fusion=all since no profile was specified
+BOLT-INFO: enabling lite mode
+BOLT-INFO: 0 out of 1467 functions in the binary (0.0%) have non-empty execution profile
+BOLT-INFO: the input contains 396 (dynamic count : 0) opportunities for macro-fusion optimization that are going to be fixed
+BOLT-INSTRUMENTER: Number of indirect call site descriptors: 1831
+BOLT-INSTRUMENTER: Number of indirect call target descriptors: 1408
+BOLT-INSTRUMENTER: Number of function descriptors: 1408
+BOLT-INSTRUMENTER: Number of branch counters: 34510
+BOLT-INSTRUMENTER: Number of ST leaf node counters: 20147
+BOLT-INSTRUMENTER: Number of direct call counters: 0
+BOLT-INSTRUMENTER: Total number of counters: 54657
+BOLT-INSTRUMENTER: Total size of counters: 437256 bytes (static alloc memory)
+BOLT-INSTRUMENTER: Total size of string table emitted: 31417 bytes in file
+BOLT-INSTRUMENTER: Total size of descriptors: 2853916 bytes in file
+BOLT-INSTRUMENTER: Profile will be saved to file /tmp/profile-fxodt5dx/counts.fdata
+BOLT-INFO: 28756 instructions were shortened
+BOLT-INFO: removed 443 empty blocks
+BOLT-INFO: UCE removed 6953 blocks and 427221 bytes of code
+BOLT-INFO: padding code to 0xc00000 to accommodate hot text
+BOLT-INFO: output linked against instrumentation runtime library, lib entry point is 0xc9d950
+BOLT-INFO: clear procedure is 0xc99390
+BOLT-INFO: setting _end to 0xca6b8c
+BOLT-INFO: setting __bolt_runtime_start to 0xc9d900
+BOLT-INFO: setting __bolt_runtime_fini to 0xc9d950
+BOLT-INFO: setting __hot_start to 0x800000
+BOLT-INFO: setting __hot_end to 0xa51046
+BOLT-INFO: patched build-id (flipped last bit)

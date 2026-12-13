@@ -1,0 +1,18 @@
+CPU 0 | 20000 rows | 10000 warm-up | 300000 queries | 8 rounds
+Round 1/8  ABDC  seed=20261214  hits=297000  checksum=cd29110be479afb2  PASS
+Round 2/8  CDBA  seed=20261215  hits=297000  checksum=3037e6fe86283f94  PASS
+Round 3/8  BCAD  seed=20261216  hits=297000  checksum=e172fc8a391b86e7  PASS
+Round 4/8  DACB  seed=20261217  hits=297000  checksum=5151946a9d0eb320  PASS
+Round 5/8  ABDC  seed=20261218  hits=297000  checksum=d875dbc67fbe7917  PASS
+Round 6/8  CDBA  seed=20261219  hits=297000  checksum=f83080816f56d53d  PASS
+Round 7/8  BCAD  seed=20261220  hits=297000  checksum=e0c11401eff5f261  PASS
+Round 8/8  DACB  seed=20261221  hits=297000  checksum=60760f80845f5843  PASS
+
+Group  Mode     Rounds    Median ms      Range ms       Median QPS   vs A
+  A    fresh       8       450.501     434.65- 482.92        665,926  1.000x
+  B    reuse       8        99.568      91.54- 107.16      3,013,378  4.525x
+  C    fresh       8       406.105     363.14- 422.29        738,726  1.109x
+  D    reuse       8        86.943      79.45-  88.65      3,450,545  5.182x
+BOLT fresh A->C: time change -9.85%, speedup 1.1093x
+BOLT reuse B->D: time change -12.68%, speedup 1.1452x
+Validated all 32 runs. Results saved to /results

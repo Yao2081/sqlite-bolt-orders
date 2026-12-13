@@ -1,0 +1,14 @@
+vendor/sqlite-amalgamation-3500400.zip: OK
+patching file src/orders.c
+  [17] .rela.text        RELA            0000000000000000 15fee0 038a18 18   I 36  16  8
+Collecting profile and optimizing fresh
+Collecting profile and optimizing reuse
+Prepared two independent BOLT binaries.
+  [36] .note.bolt_info   NOTE            0000000000000000 639221 00014c 00      0   0  1
+  [36] .note.bolt_info   NOTE            0000000000000000 639221 00014c 00      0   0  1
+PASS orders (fresh): checksums, hits, preparation counts, warm-up independence
+PASS orders (reuse): checksums, hits, preparation counts, warm-up independence
+PASS orders.fresh.bolt (fresh): checksums, hits, preparation counts, warm-up independence
+PASS orders.reuse.bolt (reuse): checksums, hits, preparation counts, warm-up independence
+PASS baseline-orders (fresh): checksums, hits, preparation counts, warm-up independence
+PASS 65 checks including invalid arguments across 5 program/mode combinations

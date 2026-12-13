@@ -1,0 +1,58 @@
+--- a/src/orders.c
++++ b/src/orders.c
+@@ -21,7 +21,7 @@
+ 
+ static void usage(void) {
+     fprintf(stderr,
+-            "Usage: orders [--mode fresh] [--rows 1..10000000] "
++            "Usage: orders [--mode fresh|reuse] [--rows 1..10000000] "
+             "[--queries 1..100000000] [--warmup 0..100000000] "
+             "[--seed 0..4294967295]\n");
+     exit(2);
+@@ -41,7 +41,7 @@
+         if (i + 1 >= argc) usage();
+         const char *key = argv[i], *value = argv[i+1];
+         if (!strcmp(key, "--mode")) {
+-            if (strcmp(value, "fresh")) usage();
++            if (strcmp(value, "fresh") && strcmp(value, "reuse")) usage();
+             opt.mode = value;
+         } else if (!strcmp(key, "--rows")) {
+             opt.rows = number(value, 1, 10000000);
+@@ -116,6 +116,7 @@
+ static Results run(sqlite3 *db, const Options *opt, uint64_t count, uint64_t seed) {
+     const char *sql = "SELECT user_id,total_cents,status FROM orders WHERE order_id=?1";
+     Results r = {0, 0, UINT64_C(14695981039346656037)};
++    const int reuse = !strcmp(opt->mode, "reuse");
+     sqlite3_stmt *lookup = NULL;
+     for (uint64_t i = 1; i <= count; ++i) {
+         /* Every hundredth key is outside the table's primary key range. */
+@@ -123,8 +124,10 @@
+         sqlite3_int64 id = (sqlite3_int64)(1 + next_key(&seed) % opt->rows);
+         if (miss) id += (sqlite3_int64)opt->rows;
+ 
+-        OK(sqlite3_prepare_v2(db, sql, -1, &lookup, NULL));
+-        ++r.prepares;
++        if (!lookup) {
++            OK(sqlite3_prepare_v2(db, sql, -1, &lookup, NULL));
++            ++r.prepares;
++        }
+         OK(sqlite3_bind_int64(lookup, 1, id));
+         r.checksum = mix(r.checksum, id);
+         if (!miss) {
+@@ -142,8 +145,15 @@
+         }
+         /* A hit must yield exactly one row, a miss exactly zero. */
+         check(db, sqlite3_step(lookup), SQLITE_DONE, "lookup end");
+-        OK(sqlite3_finalize(lookup));
++        if (reuse) {
++            /* reset retains bindings. The sole parameter is rebound on every lookup. */
++            OK(sqlite3_reset(lookup));
++        } else {
++            OK(sqlite3_finalize(lookup));
++            lookup = NULL;
++        }
+     }
++    if (lookup) OK(sqlite3_finalize(lookup));
+     return r;
+ }
+ 

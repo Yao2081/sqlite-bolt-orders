@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz binary
+*.zip binary
+*.pdf binary
+run-wsl.cmd -text -eol
+results/build-test.log -text -eol
